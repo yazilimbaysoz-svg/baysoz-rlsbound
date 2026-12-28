@@ -1,0 +1,56 @@
+# Baysöz Labs <baysozlabs@proton.me> — MIT License
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-rlsbound"
+version = "1.0.0"
+description = "Offline PostgreSQL Row-Level Security tenant-isolation trust-boundary oracle with 3-valued-logic policy algebra, adversarial witnesses and SARIF 2.1.0 CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = ["postgresql", "rls", "appsec", "redteam", "tenant-isolation", "sarif", "ci-gate"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.9"]
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-rlsbound"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-rlsbound"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-rlsbound/issues"
+
+[project.scripts]
+baysoz-rlsbound = "baysoz_rlsbound.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_rlsbound"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "LICENSE", "PLAN.md", "SECURITY.md", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py313"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
